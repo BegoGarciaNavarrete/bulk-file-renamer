@@ -1,0 +1,21 @@
+# Entorno virtual 
+.venv/
+venv/
+
+# Caché y archivos compilados de Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Caché de herramientas de testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Logs y archivos temporales del sistema
+*.log
+.DS_Store
+Thumbs.db
+
+# Carpeta local para pruebas manuales (opcional)
+sandbox/
