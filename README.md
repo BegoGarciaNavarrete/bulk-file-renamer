@@ -31,18 +31,22 @@ Ver ayuda completa:
 ```powershell
 python -m src.main --help
 ```
+![Ejemplo de salida help](assets/help.png)
 
 Simular renombrado con fecha y numeración:
 ```powershell
 python -m src.main "C:\ruta\a\tu\carpeta" --date --number --dry-run
 ```
+![Ejemplo de salida dry-run](assets/dry-run.png)
 
 Renombrar realmente solo archivos `.jpg` reemplazando espacios por guiones bajos:
 ```powershell
 python -m src.main "C:\ruta\a\tu\carpeta" --ext .jpg --replace " " "_"
 ```
+![Ejemplo de salida ext](assets/ext.png)
 
 ## Ejecutar test
 ```powershell
 pytest
 ```
+![Ejemplo de salida tests](assets/tests.png)
