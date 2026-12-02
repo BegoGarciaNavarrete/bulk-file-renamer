@@ -19,3 +19,6 @@ Thumbs.db
 
 # Carpeta local para pruebas manuales (opcional)
 sandbox/
+
+# Configuración local de VS Code
+.vscode/
