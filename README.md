@@ -5,9 +5,9 @@ Herramienta de línea de comandos (CLI) en Python para renombrar archivos en mas
 ## Características
 - **Reglas combinables:**
     - Reemplazo de texto (`--replace`).
-    - Numeración secuencial con relleno de ceros (`--nember`).
+    - Numeración secuencial con relleno de ceros (`--number`).
     - Fecha de creación del archivo (`--date`).
-- **Modo simulación (`--dry_run`):** previsualiza todos los cambios antes de modificar ningún archivo.
+- **Modo simulación (`--dry-run`):** previsualiza todos los cambios antes de modificar ningún archivo.
 - **Control de seguridad:** validación de rutas, detección previa de colisiones de nombres y manejo de errores con 'logging'.
 - **Filtros:** por extensión (`--ext`) y busqueda recursiva en subcarpetas (`--recursive`).
 
