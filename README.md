@@ -43,7 +43,7 @@ Renombrar realmente solo archivos `.jpg` reemplazando espacios por guiones bajos
 ```powershell
 python -m src.main "C:\ruta\a\tu\carpeta" --ext .jpg --replace " " "_"
 ```
-![Ejemplo de salida ext](assets/ext%20.png)
+![Ejemplo de salida ext](assets/ext.png)
 
 ## Ejecutar test
 ```powershell
