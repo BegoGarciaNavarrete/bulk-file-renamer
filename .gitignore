@@ -22,3 +22,8 @@ sandbox/
 
 # Configuración local de VS Code
 .vscode/
+
+# Empaquetado de Python
+*.egg-info/
+build/
+dist/
