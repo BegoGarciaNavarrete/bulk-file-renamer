@@ -42,6 +42,7 @@ class BulkRenamer:
             path
             for path in candidates
             if path.is_file()
+            and path.name != ".bulk_renamer_history.json"
             and (self.extensions is None or path.suffix.lower() in self.extensions)
         ]
         return sorted(files)

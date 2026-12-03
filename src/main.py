@@ -4,6 +4,8 @@ from pathlib import Path
 
 from src.core import BulkRenamer
 from src.rules import CreationDateRule, RenameRule, ReplaceRule, SequentialNumberRule
+from src.history import clear_history, load_undo_plans, save_history
+
 
 def configure_logging() -> None:
     '''Configura el formato de los mesanjes de log en consola'''
@@ -59,6 +61,11 @@ def parse_args() -> argparse.Namespace:
         action="store_true",
         help="Simula el renombrado sin modificar archivos reales.",
     )
+    parser.add_argument(
+        "--undo",
+        action="store_true",
+        help="Deshace el último renombrado realizado en la carpeta.",
+    )
     return parser.parse_args()
 
 def build_rules(args: argparse.Namespace) -> list[RenameRule]:
@@ -85,10 +92,29 @@ def main() -> None:
     '''Punto de entrada principal del programa'''
     configure_logging()
     args = parse_args()
+
+    if args.undo:
+        try:
+            plans = load_undo_plans(args.directory)
+        except FileNotFoundError as exc:
+            logging.error("%s", exc)
+            return
+
+        print("\nVista previa de restauración (--undo):")
+        for plan in plans:
+            print(f"{plan.source.name} -> {plan.target.name}")
+        print()
+
+        executed = BulkRenamer(rules=[]).execute(plans, dry_run=args.dry_run)
+        if not args.dry_run:
+            clear_history(args.directory)
+            logging.info("Deshacer completado. Archivos restaurados: %d", len(executed))
+        return
+    
     rules = build_rules(args)
 
     if not rules:
-        logging.warning("Debes indicar al menos una regla (--replace, --date, --number).")
+        logging.warning("Debes indicar al menos una regla (--replace, --date, --number o --undo).")
         return
 
     extensions = set(args.ext) if args.ext else None
@@ -114,7 +140,8 @@ def main() -> None:
     print()
 
     executed = renamer.execute(plans, dry_run=args.dry_run)
-    if not args.dry_run:
+    if not args.dry_run and executed:
+        save_history(args.directory, executed)
         logging.info("Proceso completado. Archivos renombrados: %d", len(executed))
 
 
