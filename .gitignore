@@ -27,3 +27,6 @@ sandbox/
 *.egg-info/
 build/
 dist/
+
+# Historial local de deshacer
+.bulk_renamer_history.json
